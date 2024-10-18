@@ -8,7 +8,7 @@ paste here your super great HLD
 
 #### 1. Авторизация (Login)
 
-**Happy Path: Successful Login**
+**Happy Path:** Successful Login
 ```http
 POST /auth/login HTTP/1.1
 Content-Type: application/json
@@ -29,7 +29,7 @@ Content-Type: application/json
 }
 ```
 
-**Sad Path: Invalid Credentials**
+**Sad Path:** Invalid Credentials
 ```http
 HTTP/1.1 401 Unauthorized
 Content-Type: application/json
@@ -41,7 +41,7 @@ Content-Type: application/json
 
 #### 2. Регистрация (Registration)
 
-**Happy Path: Successful Registration**
+**Happy Path:** Successful Registration
 ```http
 POST /auth/register HTTP/1.1
 Content-Type: application/json
@@ -61,7 +61,7 @@ Content-Type: application/json
 }
 ```
 
-**Sad Path: Email Already Exists**
+**Sad Path:** Email Already Exists
 ```http
 HTTP/1.1 409 Conflict
 Content-Type: application/json
@@ -73,7 +73,7 @@ Content-Type: application/json
 
 #### 3. Загрузка файла (Upload Audio File)
 
-**Happy Path: Successful File Upload**
+**Happy Path:** Successful File Upload
 ```http
 POST /upload-audiofile HTTP/1.1
 Content-Type: multipart/form-data
@@ -96,7 +96,7 @@ Content-Type: application/json
 }
 ```
 
-**Sad Path: File Too Large**
+**Sad Path:** File Too Large
 ```http
 HTTP/1.1 413 Payload Too Large
 Content-Type: application/json
@@ -108,7 +108,7 @@ Content-Type: application/json
 
 #### 4. Получить транскрипции (Get Transcriptions)
 
-**Happy Path: Successful Retrieval of Transcriptions**
+**Happy Path:** Successful Retrieval of Transcriptions
 ```http
 GET /transcriptions?skip=0&limit=10 HTTP/1.1
 Authorization: Bearer your_jwt_token_here
@@ -133,7 +133,7 @@ Content-Type: application/json
 }
 ```
 
-**Sad Path: No Transcriptions Found**
+**Sad Path:** No Transcriptions Found
 ```http
 HTTP/1.1 404 Not Found
 Content-Type: application/json
