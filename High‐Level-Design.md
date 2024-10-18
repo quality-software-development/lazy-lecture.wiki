@@ -34,13 +34,12 @@ _POST_
 
 ### Загрузка файла
 
-_/upload-file_
+_/upload-audiofile_
 
 _POST_
 
 ```
 Content-Type: multipart/form-data
-<request body>
 ```
 
 ### Получить транскрипции
