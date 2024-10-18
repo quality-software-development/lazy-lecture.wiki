@@ -110,7 +110,7 @@ Content-Type: application/json
 
 **Happy Path: Successful Retrieval of Transcriptions**
 ```http
-GET /transcriptions HTTP/1.1
+GET /transcriptions?skip=0&limit=10 HTTP/1.1
 Authorization: Bearer your_jwt_token_here
 ```
 **Response:**
@@ -123,7 +123,12 @@ Content-Type: application/json
     {
       "task_id": "12345",
       "transcription": "This is the transcribed text of the audio."
+    },
+    {
+      "task_id": "12346",
+      "transcription": "This is another transcribed text of a different audio."
     }
+    // ... up to the limit specified
   ]
 }
 ```
