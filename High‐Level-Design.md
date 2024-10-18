@@ -12,7 +12,7 @@ POST /auth/login HTTP/1.1
 Content-Type: application/json
 
 {
-  "email": "user@example.com",
+  "login": "Pov0r",
   "password": "securePassword"
 }
 ```
@@ -33,7 +33,7 @@ HTTP/1.1 401 Unauthorized
 Content-Type: application/json
 
 {
-  "error": "Invalid email or password"
+  "error": "Invalid login or password"
 }
 ```
 
@@ -45,7 +45,7 @@ POST /auth/register HTTP/1.1
 Content-Type: application/json
 
 {
-  "email": "user@example.com",
+  "login": "Pov0r",
   "password": "securePassword"
 }
 ```
@@ -59,13 +59,13 @@ Content-Type: application/json
 }
 ```
 
-**Sad Path:** Email Already Exists
+**Sad Path:** Login Already Exists
 ```http
 HTTP/1.1 409 Conflict
 Content-Type: application/json
 
 {
-  "error": "Email already exists"
+  "error": "Login already exists"
 }
 ```
 
