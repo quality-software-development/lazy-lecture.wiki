@@ -1,29 +1,50 @@
 paste here your super great HLD
 
 
-## API
-### REST API (Python: FastAPI)
+# API
+## REST API (Python: FastAPI)
 авторизация, регистрация, загрузить файл, получить задачи, получить транскрипции
 
-Авторизация 
+### Авторизация
 
-```/auth/login POST 
-{ 
-  "email": "user@example.com", 
-  "password": "securePassword" 
-}```
+_/auth/login_
 
-Регистрация 
-```/auth/register POST { "email": "[user@example.com](mailto:user@example.com)", "password": "securePassword", }```
+_POST_
 
-Загрузка файла 
-```/upload-file POST Content-Type: multipart/form-data```
+```json
 
-Получить транскрипции 
-```/transcriptions GET```
+{
+  "email": "user@example.com",
+  "password": "securePassword"
+}
+```
 
+### Регистрация
 
+_/auth/register_
 
+_POST_
 
+```json
+{
+  "email": "user@example.com",
+  "password": "securePassword",
+}
+```
 
+### Загрузка файла
+
+_/upload-file_
+
+_POST_
+
+```
+Content-Type: multipart/form-data
+<request body>
+```
+
+### Получить транскрипции
+
+_/transcriptions_
+_GET_
 
