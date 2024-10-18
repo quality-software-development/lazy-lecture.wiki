@@ -3,10 +3,8 @@ paste here your super great HLD
 
 # API
 ## REST API (Python: FastAPI)
-авторизация, регистрация, загрузить файл, получить задачи, получить транскрипции
 
-
-#### 1. Авторизация (Login)
+### 1. Авторизация (Login)
 
 **Happy Path:** Successful Login
 ```http
@@ -39,7 +37,7 @@ Content-Type: application/json
 }
 ```
 
-#### 2. Регистрация (Registration)
+### 2. Регистрация (Registration)
 
 **Happy Path:** Successful Registration
 ```http
@@ -71,7 +69,7 @@ Content-Type: application/json
 }
 ```
 
-#### 3. Загрузка файла (Upload Audio File)
+### 3. Загрузка файла (Upload Audio File)
 
 **Happy Path:** Successful File Upload
 ```http
@@ -106,7 +104,7 @@ Content-Type: application/json
 }
 ```
 
-#### 4. Получить транскрипции (Get Transcriptions)
+### 4. Получить транскрипции (Get Transcriptions)
 
 **Happy Path:** Successful Retrieval of Transcriptions
 ```http
