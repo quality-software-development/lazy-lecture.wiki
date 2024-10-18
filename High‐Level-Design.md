@@ -5,45 +5,136 @@ paste here your super great HLD
 ## REST API (Python: FastAPI)
 авторизация, регистрация, загрузить файл, получить задачи, получить транскрипции
 
-### Авторизация
 
-_/auth/login_
+#### 1. Авторизация (Login)
 
-_POST_
-
-```json
+**Happy Path: Successful Login**
+```http
+POST /auth/login HTTP/1.1
+Content-Type: application/json
 
 {
   "email": "user@example.com",
   "password": "securePassword"
 }
 ```
+**Response:**
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
 
-### Регистрация
-
-_/auth/register_
-
-_POST_
-
-```json
 {
-  "email": "user@example.com",
-  "password": "securePassword",
+  "message": "Login successful",
+  "token": "your_jwt_token_here"
 }
 ```
 
-### Загрузка файла
+**Sad Path: Invalid Credentials**
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
 
-_/upload-audiofile_
-
-_POST_
-
+{
+  "error": "Invalid email or password"
+}
 ```
+
+#### 2. Регистрация (Registration)
+
+**Happy Path: Successful Registration**
+```http
+POST /auth/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "securePassword"
+}
+```
+**Response:**
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "message": "Registration successful. Please log in."
+}
+```
+
+**Sad Path: Email Already Exists**
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{
+  "error": "Email already exists"
+}
+```
+
+#### 3. Загрузка файла (Upload Audio File)
+
+**Happy Path: Successful File Upload**
+```http
+POST /upload-audiofile HTTP/1.1
 Content-Type: multipart/form-data
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="audio.mp3"
+Content-Type: audio/mpeg
+
+<binary data>
+--boundary--
+```
+**Response:**
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "message": "File uploaded successfully",
+  "task_id": "12345"
+}
 ```
 
-### Получить транскрипции
+**Sad Path: File Too Large**
+```http
+HTTP/1.1 413 Payload Too Large
+Content-Type: application/json
 
-_/transcriptions_
-_GET_
+{
+  "error": "File size exceeds the limit of 200MB"
+}
+```
+
+#### 4. Получить транскрипции (Get Transcriptions)
+
+**Happy Path: Successful Retrieval of Transcriptions**
+```http
+GET /transcriptions HTTP/1.1
+Authorization: Bearer your_jwt_token_here
+```
+**Response:**
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "transcriptions": [
+    {
+      "task_id": "12345",
+      "transcription": "This is the transcribed text of the audio."
+    }
+  ]
+}
+```
+
+**Sad Path: No Transcriptions Found**
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": "No transcriptions found for the user"
+}
+```
 
