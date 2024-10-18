@@ -141,3 +141,12 @@ Content-Type: application/json
 }
 ```
 
+**Sad Path:** Invalid Pagination Parameters
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": "Invalid pagination parameters. 'skip' must be a non-negative integer and 'limit' must be a positive integer."
+}
+```
