@@ -6,7 +6,12 @@ paste here your super great HLD
 авторизация, регистрация, загрузить файл, получить задачи, получить транскрипции
 
 Авторизация 
-```/auth/login POST { "email": "[user@example.com](mailto:user@example.com)", "password": "securePassword" }```
+
+```/auth/login POST 
+{ 
+  "email": "user@example.com", 
+  "password": "securePassword" 
+}```
 
 Регистрация 
 ```/auth/register POST { "email": "[user@example.com](mailto:user@example.com)", "password": "securePassword", }```
@@ -16,3 +21,9 @@ paste here your super great HLD
 
 Получить транскрипции 
 ```/transcriptions GET```
+
+
+
+
+
+
