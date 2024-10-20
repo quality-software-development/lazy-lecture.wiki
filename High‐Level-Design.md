@@ -1,5 +1,7 @@
 paste here your super great HLD
 
+В боте добавить возможность отменить обработку
+
 
 # API
 ## REST API (Python: FastAPI)
