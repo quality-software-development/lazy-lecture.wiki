@@ -1,6 +1,3 @@
-
-
-
 ## API
 ### REST API (Python: FastAPI)
 
