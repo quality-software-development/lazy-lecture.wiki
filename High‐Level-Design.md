@@ -121,12 +121,15 @@ Content-Type: application/json
       "task_id": "12345",
       "transcription": "This is the transcribed text of the audio.",
       "timestamp": "2024-10-22T12:34:56Z",
+
+      "transcript_length_secs": 60*120,
       "status": "completed"
     },
     {
       "task_id": "12346",
       "transcription": "This is another transcribed text of a different audio.",
       "timestamp": "2024-10-21T11:33:45Z",
+      "transcript_length_secs": 60*120, 
       "status": "completed"
     }
     // ... up to the limit specified
@@ -172,10 +175,12 @@ Content-Type: application/json
   "transcription_chunks": [
     {
       "chunk_order": 1,
+      "chunk_size_secs": 60 * 10,
       "transcription": "This is the first part of the transcription."
     },
     {
       "chunk_order": 2,
+      "chunk_size_secs": 60 * 10,
       "transcription": "This is the second part of the transcription."
     }
     // ... up to the limit specified
