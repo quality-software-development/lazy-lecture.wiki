@@ -68,6 +68,8 @@ Content-Type: application/json
 
 #### 3. Загрузка файла (Upload Audio File)
 
+<-- TODO: add json with file meta {"audio_len_secs": 42} --> 
+
 **Happy Path:** Successful File Upload
 ```http
 POST /upload-audiofile HTTP/1.1
@@ -103,13 +105,14 @@ Content-Type: application/json
 
 #### 4. Получить транскрипции (Get Transcriptions)
 
+<-- add timestamp, add status --> 
+
 **Happy Path:** Successful Retrieval of Transcriptions
 ```http
 GET /transcriptions?skip=0&limit=10 HTTP/1.1
 Authorization: Bearer your_jwt_token_here
 ```
-**Response:**
-```http
+```json
 HTTP/1.1 200 OK
 Content-Type: application/json
 
@@ -117,11 +120,15 @@ Content-Type: application/json
   "transcriptions": [
     {
       "task_id": "12345",
-      "transcription": "This is the transcribed text of the audio."
+      "transcription": "This is the transcribed text of the audio.",
+      "timestamp": "2024-10-22T12:34:56Z",
+      "status": "completed"
     },
     {
       "task_id": "12346",
-      "transcription": "This is another transcribed text of a different audio."
+      "transcription": "This is another transcribed text of a different audio.",
+      "timestamp": "2024-10-21T11:33:45Z",
+      "status": "completed"
     }
     // ... up to the limit specified
   ]
@@ -147,3 +154,46 @@ Content-Type: application/json
   "error": "Invalid pagination parameters. 'skip' must be a non-negative integer and 'limit' must be a positive integer."
 }
 ```
+
+#### 5. Получить транскрипцию (Get Transcriptions)
+
+<-- TODO отправляем task_id, skip, limit, получаем чанки, с порядковым номером, текстом транскрипции -->
+
+Request
+```http
+GET /transcript?task_id=12345&skip=0&limit=10 HTTP/1.1
+Authorization: Bearer your_jwt_token_here
+```
+Response
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "task_id": "12345",
+  "transcription_chunks": [
+    {
+      "chunk_order": 1,
+      "transcription": "This is the first part of the transcription."
+    },
+    {
+      "chunk_order": 2,
+      "transcription": "This is the second part of the transcription."
+    }
+    // ... up to the limit specified
+  ]
+}
+
+```
+
+Sad path: no transcription found
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": "No transcription found for the given task ID"
+}
+
+```
+ 
