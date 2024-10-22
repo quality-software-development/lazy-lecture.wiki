@@ -105,7 +105,6 @@ Content-Type: application/json
 
 #### 4. Получить транскрипции (Get Transcriptions)
 
-<-- add timestamp, add status --> 
 
 **Happy Path:** Successful Retrieval of Transcriptions
 ```http
@@ -157,7 +156,6 @@ Content-Type: application/json
 
 #### 5. Получить транскрипцию (Get Transcriptions)
 
-<-- TODO отправляем task_id, skip, limit, получаем чанки, с порядковым номером, текстом транскрипции -->
 
 Request
 ```http
@@ -196,4 +194,73 @@ Content-Type: application/json
 }
 
 ```
+
+## 6. Экспорт транскрипции в .doc или .txt формат
+
+### Описание
+
+Этот эндпоинт позволяет экспортировать транскрипцию по заданному `task_id` в формате `.doc` или `.txt`.
+
+### Happy Path: Экспорт в .doc
+
+```http
+GET /transcript/export?task_id=12345&format=doc HTTP/1.1
+Authorization: Bearer your_jwt_token_here
+```
+
+**Response:**
+```http
+HTTP/1.1 200 OK
+Content-Disposition: attachment; filename="transcription_12345.doc"
+Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+
+<binary data>
+```
+
+### Happy Path: Экспорт в .txt
+
+```http
+GET /transcript/export?task_id=12345&format=txt HTTP/1.1
+Authorization: Bearer your_jwt_token_here
+```
+
+**Response:**
+```http
+HTTP/1.1 200 OK
+Content-Disposition: attachment; filename="transcription_12345.txt"
+Content-Type: text/plain; charset=utf-8
+
+This is the transcribed text of the audio...
+```
+
+### Sad Path: Некорректный формат
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "error": "Invalid format. Supported formats are 'doc' and 'txt'."
+}
+```
+
+### Sad Path: Транскрипция не найдена
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{
+  "error": "No transcription found for the given task ID."
+}
+```
+
+### Параметры запроса
+
+- `task_id` (string, обязательный) — ID задачи транскрипции.
+- `format` (string, обязательный) — Формат экспорта (`doc` или `txt`).
+
+---
+
+Теперь эту документацию можно легко скопировать в GitHub Wiki.
  
